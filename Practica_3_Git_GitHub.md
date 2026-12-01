@@ -493,6 +493,274 @@ El resultado demuestra que los cambios de ambos colaboradores fueron integrados 
 
 ![Punto de control C. Historial y comprobación de las tareas](imagenes/19_punto_control_C.png)
 
+
+
+### Parte D. Fork y Pull Request
+
+#### Paso 1. Hacer el Fork
+
+Ingresé al repositorio de prueba `octocat/Spoon-Knife` y utilicé la opción **Fork** para crear una copia independiente dentro de mi cuenta personal de GitHub.
+
+Configuré el propietario como `entropy404Git` y conservé el nombre original `Spoon-Knife`.
+
+GitHub creó una copia del repositorio en mi cuenta, permitiéndome trabajar sobre ella sin modificar directamente el proyecto original.
+
+**Evidencia:**
+
+![Paso 1. Creación del Fork](imagenes/20_fork_repositorio.png)
+
+
+
+#### Paso 2. Clonar mi Fork
+
+Después de crear el Fork en GitHub, abrí la terminal de Pop!_OS y me situé en mi directorio personal.
+
+Ejecuté el siguiente comando para clonar mi repositorio:
+
+```bash
+git clone git@github.com:entropy404Git/Spoon-Knife.git
+```
+
+Git descargó los archivos y el historial del repositorio en una carpeta llamada `Spoon-Knife`.
+
+La clonación finalizó correctamente, como se muestra en la evidencia.
+
+**Evidencia:**
+
+![Paso 2. Clonación del Fork](imagenes/21_clonacion_fork.png)
+
+
+
+#### Paso 3. Conectar el repositorio original como upstream
+
+Configuré el repositorio original de Octocat como un segundo remoto llamado `upstream`, mediante el comando:
+
+```bash
+git remote add upstream https://github.com/octocat/Spoon-Knife.git
+```
+
+Posteriormente, ejecuté `git remote -v` para comprobar la configuración.
+
+El resultado mostró dos remotos:
+
+- `origin`: apunta a mi Fork personal.
+- `upstream`: apunta al repositorio original de Octocat.
+
+Esta configuración permite trabajar desde mi propia copia y consultar los cambios del proyecto original.
+
+**Evidencia:**
+
+![Paso 3. Configuración de remotos](imagenes/22_configuracion_upstream.png)
+
+
+
+
+#### Paso 4. Crear una rama y hacer mi aporte
+
+Creé una nueva rama llamada `mi-primera-contribucion` para realizar una modificación sin afectar la rama principal.
+
+Posteriormente, generé el archivo `saludo.txt` con un mensaje de presentación y registré los cambios mediante un commit.
+
+```bash
+git switch -c mi-primera-contribucion
+echo "Hola, soy TU NOMBRE y estoy practicando Git" > saludo.txt
+git add saludo.txt
+git commit -m "Agrega saludo de práctica"
+git push -u origin mi-primera-contribucion
+```
+
+Finalmente, publiqué la rama en mi Fork de GitHub.
+
+**Evidencia:**
+
+![Paso 4. Crear rama y publicar contribución](imagenes/23_rama_y_aporte.png)
+
+
+
+#### Resultado del Pull Request
+
+GitHub creó correctamente el Pull Request número **#42546**, titulado «Agrega saludo de práctica».
+
+El Pull Request quedó abierto en el repositorio original `octocat/Spoon-Knife`, con un commit y sin conflictos con la rama base.
+
+Con este procedimiento practiqué cómo proponer cambios a un proyecto ajeno mediante un Fork y un Pull Request, sin modificar directamente el repositorio original.
+
+**Evidencia:**
+
+![Pull Request creado](imagenes/25_pull_request_creado.png)
+
+
+
+#### Paso 6. Mantener actualizado mi Fork
+
+Para consultar los cambios del repositorio original ejecuté:
+
+```bash
+git switch main
+git fetch upstream
+git merge upstream/main
+git push origin main
+```
+
+Git indicó que mi rama estaba actualizada respecto al repositorio original, por lo que no fue necesario integrar cambios adicionales.
+
+**Evidencia:**
+
+![Paso 6. Actualización del Fork](imagenes/26_actualizacion_fork.png)
+
+
+
+## Parte E. Tags (etiquetas)
+
+#### Paso 1. Crear una etiqueta
+
+Regresé al repositorio `practica-git` y cambié a la rama `practica-3`.
+
+Creé una etiqueta anotada para identificar una versión estable del proyecto:
+
+```bash
+git tag -a v1.0 -m "Primera versión estable"
+git tag
+```
+
+La etiqueta `v1.0` permite identificar una versión específica del historial del proyecto.
+
+**Evidencia:**
+
+![Creación de etiqueta v1.0](imagenes/27_creacion_tag_v1.0.png)
+
+
+
+#### Paso 2. Publicar la etiqueta
+
+Después de crear la etiqueta anotada `v1.0`, la publiqué en el repositorio remoto mediante:
+
+```bash
+git push origin v1.0
+```
+
+De esta manera, la etiqueta quedó disponible en GitHub para identificar la primera versión estable del proyecto.
+
+**Evidencia:**
+
+![Publicación de la etiqueta v1.0](imagenes/28_publicacion_tag_v1.0.png)
+
+
+
+## Ejercicio final
+
+### Paso 1. Crear la rama final
+
+Para comenzar el ejercicio final, creé una nueva rama llamada `final`, tomando como punto de partida la rama `practica-3`.
+
+```bash
+git switch -c final
+```
+
+Esta rama permitirá desarrollar los cambios del ejercicio sin modificar directamente la rama principal.
+
+**Evidencia:**
+
+![Creación de la rama final](imagenes/29_creacion_rama_final.png)
+
+
+
+#### Paso 2. Modificar tres archivos y realizar commits
+
+En la rama `final` realicé modificaciones en tres archivos diferentes: `README.md`, `pendientes.md` y `Practica_3_Git_GitHub.md`.
+
+Cada modificación se registró mediante un commit independiente, utilizando `git add` y `git commit`.
+
+De esta manera practiqué el registro individual de cambios en Git.
+
+**Evidencia:**
+
+![Tres modificaciones y tres commits](imagenes/30_tres_archivos_commits.png)
+
+
+#### Paso 3. Provocar un conflicto de fusión
+
+Creé dos ramas, `final-a` y `final-b`, a partir de la rama `final`. En ambas modifiqué la primera línea del archivo `pendientes.md` con títulos diferentes.
+
+Posteriormente, fusioné primero `final-a` y después `final-b` con `final`. La segunda fusión produjo un conflicto porque ambas ramas modificaron la misma línea.
+
+**Evidencia:**
+
+![Conflicto de fusión del ejercicio final](imagenes/31_conflicto_ejercicio_final.png)
+
+
+
+#### Paso 4. Resolver el conflicto de fusión
+
+Al fusionar las ramas `final-a` y `final-b`, Git detectó un conflicto de contenido en `pendientes.md`, debido a que ambas ramas modificaron la misma línea.
+
+Abrí el archivo, conservé la versión A, eliminé las marcas de conflicto y registré la resolución mediante un nuevo commit.
+
+**Evidencia:**
+
+![Resolución del conflicto del ejercicio final](imagenes/32_resolucion_conflicto_final.png)
+
+
+#### Paso 5. Utilizar Git Stash para guardar cambios temporalmente
+
+Realicé una modificación temporal en `pendientes.md` sin registrarla mediante un commit. Después utilicé `git stash push` para guardar el cambio y dejar limpia la rama.
+
+Cambié a `master` para atender una actualización urgente, registrándola mediante un commit. Finalmente, regresé a la rama `final` y recuperé el borrador con `git stash pop`.
+
+**Evidencia:**
+
+![Uso de Git Stash en el ejercicio final](imagenes/33_stash_cambio_urgente.png)
+
+
+
+#### Paso 6. Registrar el borrador recuperado
+
+Después de recuperar el cambio temporal mediante `git stash pop`, registré nuevamente la modificación en la rama `final` con un commit.
+
+```bash
+git add pendientes.md
+git commit -m "Recupera borrador despues de cambio urgente"
+```
+
+#### Paso 7. Publicar la rama final y abrir un Pull Request
+
+Publiqué la rama `final` en GitHub y preparé un Pull Request dirigido a `master`, para integrar el trabajo del ejercicio final.
+
+**Evidencia:**
+
+![Pull Request del ejercicio final](imagenes/34_pull_request_ejercicio_final.png)
+
+
+
+#### Publicación de la rama final
+
+Publiqué la rama `final` en el repositorio remoto mediante `git push -u origin final`.
+
+GitHub confirmó la creación de la rama remota y proporcionó el enlace para abrir el Pull Request correspondiente.
+
+**Evidencia:**
+
+![Publicación de la rama final](imagenes/34_publicacion_rama_final.png)
+
+
+#### Fusión del Pull Request final
+
+El Pull Request número 2 fue fusionado correctamente en GitHub. Los cambios de la rama `final` quedaron integrados en `master` y el Pull Request pasó al estado cerrado.
+
+**Evidencia:**
+
+![Pull Request final fusionado](imagenes/35_pull_request_final_fusionado.png)
+
+
+
+#### Resolución del conflicto al sincronizar master
+
+Al actualizar la rama `master` con los cambios del repositorio remoto, Git detectó un conflicto de contenido en `pendientes.md`.
+
+Conservé la actualización urgente de `master`, las tareas anteriores y el borrador recuperado mediante `stash`. Eliminé las marcas de conflicto y registré la resolución con un commit.
+
+**Evidencia:**
+
+![Resolución del conflicto en master](imagenes/37_resolucion_conflicto_master.png)
+
 ## Conclusiones
-### Ejercicio final: modificaciones de archivos
-Se realizaron modificaciones en tres archivos diferentes, registrando cada cambio mediante un commit independiente.
