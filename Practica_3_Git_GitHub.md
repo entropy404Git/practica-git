@@ -494,3 +494,5 @@ El resultado demuestra que los cambios de ambos colaboradores fueron integrados 
 ![Punto de control C. Historial y comprobación de las tareas](imagenes/19_punto_control_C.png)
 
 ## Conclusiones
+### Ejercicio final: modificaciones de archivos
+Se realizaron modificaciones en tres archivos diferentes, registrando cada cambio mediante un commit independiente.
