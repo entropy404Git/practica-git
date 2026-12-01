@@ -374,3 +374,164 @@ El commit se creó correctamente con el identificador `9c993fe` y el mensaje `Ag
 **Evidencia:**
 
 ![Commit y push de gitignore](imagenes/15_commit_push_gitignore.png)
+
+
+
+
+
+
+
+
+
+# Práctica 2. Ramas y Pull Request
+
+## Desarrollo
+
+### Paso 1. Actualizar el repositorio local
+
+Primero se cambió a la rama principal `master` y posteriormente se actualizó el repositorio local mediante `git pull`.
+
+**Comandos utilizados:**
+
+```bash
+git switch master
+git pull
+```
+
+**Descripción de los comandos:**
+
+- `git switch master`: permite cambiar a la rama master.
+- `git pull`: obtiene e integra los cambios del repositorio remoto.
+
+**Resultado obtenido:**
+
+El repositorio local ya se encontraba actualizado con `origin/master`. No fue necesario descargar cambios adicionales.
+
+**Evidencia:**
+
+![Actualización del repositorio](imagenes/16_actualizacion_repositorio.png)
+
+
+### Paso 2. Crear una nueva rama
+
+Se creó una nueva rama llamada `agrega-seccion-metas` para trabajar de manera independiente de la rama principal `master`.
+
+**Comandos utilizados:**
+
+```bash
+git switch -c agrega-seccion-metas
+git branch
+```
+
+**Descripción:**
+
+- `git switch -c`: crea una nueva rama y cambia automáticamente a ella.
+- `git branch`: muestra las ramas existentes y señala con un asterisco la rama actual.
+- `agrega-seccion-metas`: nombre asignado a la nueva rama.
+
+**Resultado obtenido:**
+
+Git confirmó la creación de la rama `agrega-seccion-metas`. Al ejecutar `git branch`, se comprobó que existían las ramas `master` y `agrega-seccion-metas`, y que esta última era la rama activa.
+
+**Evidencias:**
+
+
+![Comprobación de la rama activa](imagenes/19_verificacion_rama.png)
+
+
+### Paso 3. Hacer cambios en la rama
+
+Se modificó el archivo `README.md` mediante comandos `echo`, agregando una sección llamada **Metas** con dos objetivos del proyecto, conservando el contenido original del archivo.
+
+**Comandos utilizados:**
+
+```bash
+echo "" >> README.md
+echo "## Metas" >> README.md
+echo "- Dominar los comandos básicos de Git" >> README.md
+echo "- Colaborar en un proyecto de GitHub" >> README.md
+```
+
+**Descripción de los comandos:**
+
+- `echo "" >> README.md`: agrega una línea en blanco al archivo.
+- `echo "## Metas" >> README.md`: agrega el encabezado Metas.
+- `echo "- Dominar los comandos básicos de Git" >> README.md`: agrega el primer objetivo.
+- `echo "- Colaborar en un proyecto de GitHub" >> README.md`: agrega el segundo objetivo.
+
+**Revisión y preparación de los cambios:**
+
+```bash
+git status
+git diff
+git add README.md
+```
+
+**Descripción de los comandos:**
+
+- `git status`: muestra los archivos modificados y los cambios pendientes.
+- `git diff`: muestra las diferencias entre el archivo original y el modificado.
+- `git add README.md`: agrega el archivo README.md al área de preparación.
+
+**Resultado obtenido:**
+
+Se agregó correctamente la sección Metas al archivo README.md utilizando los comandos `echo` indicados en la práctica. Posteriormente, se revisaron las modificaciones con `git status` y `git diff`, y se agregó el archivo al área de preparación mediante `git add README.md`.
+
+**Evidencias:**
+
+**1. Estado de los archivos con git status:**
+
+![Estado de los archivos](imagenes/20_git_status_paso3.png)
+
+**2. Primera parte de la revisión con git diff:**
+
+![Primera parte de git diff](imagenes/21_git_diff_paso3_parte1.png)
+
+**3. Segunda parte de git diff y ejecución de git add README.md:**
+
+![Segunda parte de git diff](imagenes/22_git_diff_paso3_parte2.png)
+
+
+
+
+### Paso 4. Comprobar que master no cambió
+
+Primero se comprobó que la rama principal `master` conservara el contenido original del archivo `README.md`. Posteriormente, se regresó a la rama `agrega-seccion-metas` para verificar que los cambios realizados en el paso anterior estuvieran presentes.
+
+**Comandos utilizados:**
+
+```bash
+git switch master
+cat README.md
+
+git switch agrega-seccion-metas
+cat README.md
+```
+
+**Descripción de los comandos:**
+
+- `git switch master`: cambia a la rama principal.
+- `cat README.md`: muestra el contenido del archivo README.md.
+- `git switch agrega-seccion-metas`: regresa a la rama donde se realizaron los cambios.
+
+**Resultado obtenido:**
+
+Se comprobó que la rama `master` conserva el README original, mientras que la rama `agrega-seccion-metas` contiene la nueva sección Metas con sus dos objetivos. Esto demuestra que los cambios se mantuvieron separados entre ambas ramas.
+
+**Evidencias:**
+
+![Comprobación del README en master](imagenes/23_comprobacion_master.png)
+
+![Comprobación de las metas en agrega-seccion-metas](imagenes/24_comprobacion_metas_rama.png)
+
+
+
+**Resultado obtenido:**
+
+Se comprobó que el comando `git revert HEAD` revirtió correctamente el último commit. El archivo `pendientes.md` volvió a mostrar su contenido original, sin el texto `TEXTO EQUIVOCADO`.
+
+El historial de Git conserva el commit original y el nuevo commit que revierte sus cambios.
+
+**Evidencia:**
+
+![Comprobación de la reversión](imagenes/32_comprobacion_revert.png)
