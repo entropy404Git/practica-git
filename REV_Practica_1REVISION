@@ -1,0 +1,630 @@
+ # https://github.com/entropy404Git/practica-git
+# INSTITUTO TECNOLOGICO MILPA ALTA II
+## INGENIERIA EN SISTEMAS COMPUTACIONALES
+### PRACTIA 1, PRACTICA 2
+**ALUMNO** Jose Eduardo Napoles Sanchez Jose Eduardo
+**PROFESOR** Diego Alberto Bollas Paredes
+
+
+
+
+
+
+
+# Práctica 1: Tu primer repositorio, de local a GitHub
+
+**Materia:** Fundamentos de Ingeniería de Software  
+ 
+**Tema:** Git y GitHub
+
+## Introduccion
+
+se presentara introduccion a utilizar Git para administrar las versiones de un proyecto y se creara un repositorio local, se realizarán modificaciones en archivos y se guardara el historial mediante commits. al final se conectara el repositorio local con GitHub.
+
+## Desarrollo
+
+### 1* Crear la carpeta e iniciar el repositorio
+
+crear una carpeta llamada `practica-git`
+
+
+
+```bash
+mkdir practica-git
+cd practica-git
+git init
+```
+
+
+
+- `git init`: inicializa un repositorio Git vacío.
+
+
+Git inicializ en el repositorio de mi ubicacion
+
+`/home/pc_entropy_404/practica-git/.git/`
+
+
+![Creación del repositorio](imagenes/01_creacion_repositorio.png)
+
+### 2* Revisar el estado del repositorio
+
+con el comando `git status` comprobamos el estado actual del repositorio.
+
+
+```bash
+git status
+```
+
+
+
+Git indica que estamos trabajando en la rama `master` y que no existen commits
+
+
+![Estado inicial del repositorio](imagenes/02_estado_inicial.png)
+
+###  3* Crear el primer archivo
+
+Se crea un archivo llamado `pendientes.md` con `echo`.
+
+
+
+```bash
+echo "# Mi lista de pendientes" > pendientes.md
+git status
+```
+
+
+- `>`: crea el archivo y coloca el contenido indicado.
+
+
+
+
+
+![Creación del archivo pendientes](imagenes/03_creacion_pendientes.png)
+
+### 4* Agregar el archivo al área de preparación (staging)
+
+con el comando `git add` para agregar el archivo `pendientes.md` al area de preparacion de Git.
+
+
+
+```bash
+git add pendientes.md
+git status
+```
+
+
+
+- `git add pendientes.md`: agrega el archivo al área de preparación.
+
+
+
+
+El archivo `pendientes.md` apareció en verde bajo la sección de cambios a ser confirmados (*Changes to be committed*). Esto indica que está preparado para realizar el primer commit.
+
+
+
+![Archivo agregado al staging](imagenes/04_archivo_staging.png)
+
+### **Primer commit:**
+
+se ejecuta comando `git commit` para guardar la primera version del archivo `pendientes.md` 
+
+
+
+```bash
+git commit -m "Crea lista de pendientes"
+```
+
+
+
+El commit se realiza correctamente con el identificador `f302a66` y el mensaje `Crea lista de pendientes`. Git confirma la creacion del archivo con una línea de contenido.
+
+
+![Primer commit](imagenes/05_primer_commit.png)
+
+### *5 Realizar un segundo cambio
+
+Se agregan dos nuevas tareas al archivo `pendientes.md` utilizando el comando `echo`.
+
+
+
+```bash
+echo "- Aprender Git" >> pendientes.md
+echo "- Crear mi cuenta de GitHub" >> pendientes.md
+git diff
+```
+
+
+
+- `>>`: agrega contenido al final del archivo sin eliminar el contenido anterior.
+- `git diff`: muestra las diferencias entre la versión guardada y los cambios actuales.
+
+
+
+Git mostró las dos nuevas tareas agregadas al archivo `pendientes.md`, identificándolas con el símbolo `+`.
+
+
+![Diferencias de Git](imagenes/06_diferencias_git_diff.png)
+
+## **Segundo commit:**
+
+Después de agregar los cambios al área de preparación, se creó un segundo commit para guardar las modificaciones realizadas.
+
+
+```bash
+git add .
+git commit -m "Agrega dos tareas a la lista"
+```
+
+
+El segundo commit se realiza correctamente con el identificador `f8c8467` y el mensaje `Agrega dos tareas a la lista`.
+
+
+
+![Segundo commit](imagenes/07_segundo_commit.png)
+
+### 6* Crear el archivo README.md
+
+Se crea un archivo llamado `README.md` 
+
+
+
+```bash
+echo "Proyecto de práctica para aprender Git" > README.md
+git add README.md
+git commit -m "Agrega README"
+```
+
+
+
+- `echo`: escribe el texto indicado dentro del archivo.
+- `>`: crea el archivo o reemplaza su contenido.
+- `git add README.md`: agrega el archivo al área de preparación.
+- `git commit`: guarda el archivo en el historial del repositorio.
+
+
+Se creó correctamente el archivo `README.md` y se registró mediante el tercer commit, con el identificador `88e7fbd` y el mensaje `Agrega README`.
+
+
+
+![Creación del README](imagenes/08_creacion_readme.png)
+
+### *7 Revisar el historial de commits
+
+Se utiliza el comando `git log --oneline` para consultar el historial de versiones guardadas en el repositorio.
+
+```bash
+git log --oneline
+```
+
+
+
+- `git log`: muestra el historial de commits.
+- `--oneline`: presenta cada commit en una sola línea, mostrando su identificador y mensaje.
+
+
+Se visualizaron los tres commits iniciales realizados durante la práctica:
+
+1. `88e7fbd` - Agrega README.
+2. `f8c8467` - Agrega dos tareas a la lista.
+3. `f302a66` - Crea lista de pendientes.
+
+![Historial de commits](imagenes/09_historial_commits.png)
+
+### 8* Crear el repositorio en GitHub
+
+Se ingresa a GitHub para crear un repositorio remoto llamado `practica-git`, con el fin de conectar el proyecto local.
+
+**Procedimiento :**
+
+1. Se inicia sesión en GitHub.
+2. Se selecciona la opción **New repository**.
+3. Se asigna el nombre `practica-git`.
+4. Se dejó el repositorio vacío, sin marcar la opción de agregar un README ni otros archivos iniciales.
+5. Se seleccionó **Create repository**.
+
+
+
+GitHub creó correctamente el repositorio público `entropy404Git/practica-git`. Se dejó vacío para conectar y subir el repositorio local desde la terminal.
+
+
+
+![Repositorio creado en GitHub](imagenes/12_repositorio_github.png)
+
+###  9* Conectar y subir el repositorio local con GitHub
+
+Se conectó el repositorio local con el repositorio remoto creado en GitHub mediante el comando `git remote add`.
+
+
+```bash
+git remote add origin https://github.com/entropy404Git/practica-git.git
+git remote -v
+git branch -M master
+git push -u origin master
+```
+
+
+
+- `git remote add origin`: establece una conexión con el repositorio remoto y le asigna el nombre `origin`.
+- `git remote -v`: muestra las direcciones configuradas para descargar y subir cambios.
+- `git branch -M master`: establece el nombre de la rama como `master`.
+- `git push -u origin master`: sube los cambios a GitHub y configura el seguimiento de la rama remota.
+
+
+
+La transferencia se realizó correctamente. GitHub recibió los objetos del repositorio y creó la rama remota `master`, configurándola para realizar el seguimiento de `origin/master`.
+
+
+![Conexión del repositorio remoto](imagenes/10_conexion_repositorio_remoto.png)
+
+![Subida del proyecto a GitHub](imagenes/11_push_github.png)
+
+### EXTRA :)  Crear el archivo .gitignore
+
+Se utilizó el archivo `.gitignore` para indicar a Git qué archivos y carpetas debe ignorar durante el seguimiento del proyecto.
+
+Se configuró correctamente el archivo `.gitignore` 
+
+
+
+
+**Comprobación de archivos ignorados:**
+
+Se creó un archivo llamado `prueba.log` para comprobar que las reglas del archivo `.gitignore` funcionan correctamente.
+
+
+
+```bash
+touch prueba.log
+git status
+```
+
+
+
+Al ejecutar `git status`, el archivo `prueba.log` no apareció entre los archivos sin seguimiento. Esto demuestra que Git está ignorando correctamente los archivos con extensión `.log`, de acuerdo con la configuración establecida en `.gitignore`.
+
+
+![Archivo log ignorado](imagenes/14_archivo_log_ignorado.png)
+
+### **Guardar y subir el archivo .gitignore:**
+
+Después de comprobar que Git ignoraba correctamente los archivos `.log`, se agregó el archivo `.gitignore` al área de preparación, se creó un commit y se subieron los cambios a GitHub.
+
+
+
+```bash
+git add .gitignore
+git commit -m "Agrega archivo gitignore"
+git push
+```
+
+
+
+El commit se creó correctamente con el identificador `9c993fe` y el mensaje `Agrega archivo gitignore`. Posteriormente, los cambios se enviaron al repositorio remoto de GitHub sin errores.
+
+![Commit y push de gitignore](imagenes/15_commit_push_gitignore.png)
+
+---
+---
+---
+---
+---
+
+# Practica #2. Ramas y Pull Request
+
+
+
+### *1 Actualizar el repositorio local
+
+Primero se cambió a la rama principal `master` y posteriormente se actualizó el repositorio local mediante `git pull`.
+
+
+
+```bash
+git switch master
+git pull
+```
+
+
+- `git switch master`: permite cambiar a la rama master.
+- `git pull`: obtiene e integra los cambios del repositorio remoto.
+
+
+
+El repositorio local ya se encontraba actualizado con `origin/master`. No fue necesario descargar cambios adicionales.
+
+
+
+![Actualización del repositorio](imagenes/16_actualizacion_repositorio.png)
+
+### 2* Crear una nueva rama
+
+Se creó una nueva rama llamada `agrega-seccion-metas` para trabajar de manera independiente de la rama principal `master`.
+
+
+```bash
+git switch -c agrega-seccion-metas
+git branch
+```
+
+
+
+- `git switch -c`: crea una nueva rama y cambia automáticamente a ella.
+- `git branch`: muestra las ramas existentes y señala con un asterisco la rama actual.
+- `agrega-seccion-metas`: nombre asignado a la nueva rama.
+
+
+
+Git confirmó la creación de la rama `agrega-seccion-metas`. Al ejecutar `git branch`, se comprobó que existían las ramas `master` y `agrega-seccion-metas`, y que esta última era la rama activa.
+
+
+
+![Creación de la nueva rama](imagenes/17_creacion_rama.png)
+
+![Comprobación de la rama activa](imagenes/19_verificacion_rama.png)
+
+### 3* Hacer cambios en la rama
+
+Se modificó el archivo `README.md` mediante comandos `echo`, agregando una sección llamada **Metas** con dos objetivos del proyecto, conservando el contenido original del archivo.
+
+**Comandos utilizados:**
+
+```bash
+echo "" >> README.md
+echo "## Metas" >> README.md
+echo "- Dominar los comandos básicos de Git" >> README.md
+echo "- Colaborar en un proyecto de GitHub" >> README.md
+```
+
+
+
+- `echo "" >> README.md`: agrega una línea en blanco al archivo.
+- `echo "## Metas" >> README.md`: agrega el encabezado Metas.
+- `echo "- Dominar los comandos básicos de Git" >> README.md`: agrega el primer objetivo.
+- `echo "- Colaborar en un proyecto de GitHub" >> README.md`: agrega el segundo objetivo.
+
+**Revision y preparación de los cambios:**
+
+```bash
+git status
+git diff
+git add README.md
+git commit -m "Agrega sección de metas al README"
+```
+
+
+
+- `git status`: muestra los archivos modificados y los cambios pendientes.
+- `git diff`: muestra las diferencias entre el archivo original y el modificado.
+- `git add README.md`: agrega el archivo README.md al área de preparación.
+- `git commit -m`: guarda los cambios en el historial con el mensaje indicado.
+
+
+
+Se agregó correctamente la sección Metas al archivo README.md utilizando los comandos `echo` indicados en la práctica. Posteriormente, se revisaron las modificaciones con `git status` y `git diff`, se agregó el archivo al área de preparación y se creó el commit `2f61d68` con el mensaje `Agrega sección de metas al README`.
+
+
+
+![Contenido de la sección Metas en README](imagenes/18_metas_readme.png)
+
+**1. Estado de los archivos con git status:**
+
+![Estado de los archivos](imagenes/20_git_status_paso3.png)
+
+**2. Primera parte de la revisión con git diff:**
+
+![Primera parte de git diff](imagenes/21_git_diff_paso3_parte1.png)
+
+**3. Segunda parte de git diff y ejecución de git add README.md:**
+
+![Segunda parte de git diff](imagenes/22_git_diff_paso3_parte2.png)
+
+### 4* Comprobar que master no cambió
+
+Primero se comprobó que la rama principal `master` conservara el contenido original del archivo `README.md`. Posteriormente, se regresó a la rama `agrega-seccion-metas` para verificar que los cambios realizados en el paso anterior estuvieran presentes.
+
+
+```bash
+git switch master
+cat README.md
+
+git switch agrega-seccion-metas
+cat README.md
+```
+
+
+
+- `git switch master`: cambia a la rama principal.
+- `cat README.md`: muestra el contenido del archivo README.md.
+- `git switch agrega-seccion-metas`: regresa a la rama donde se realizaron los cambios.
+
+
+
+Se comprobó que la rama `master` conserva el README original, mientras que la rama `agrega-seccion-metas` contiene la nueva sección Metas con sus dos objetivos. Esto demuestra que los cambios se mantuvieron separados entre ambas ramas.
+
+
+
+![Comprobación del README en master](imagenes/23_comprobacion_master.png)
+
+![Comprobación de las metas en la rama agrega-seccion-metas](imagenes/24_comprobacion_metas_rama.png)
+
+### 5*Subir la rama a GitHub
+
+Se utilizó `git push` para enviar la rama `agrega-seccion-metas` al repositorio remoto de GitHub.
+
+
+
+```bash
+git push -u origin agrega-seccion-metas
+```
+
+
+
+- `git push`: envía los commits locales al repositorio remoto.
+- `-u`: configura el seguimiento entre la rama local y la remota.
+- `origin`: identifica el repositorio remoto.
+- `agrega-seccion-metas`: indica la rama que se va a subir.
+
+
+
+GitHub recibió correctamente la rama `agrega-seccion-metas` y configuró su seguimiento con `origin/agrega-seccion-metas`. Git también mostró el enlace para crear un Pull Request.
+
+
+
+![Subida de la rama a GitHub](imagenes/25_push_rama_github.png)
+
+### 6* Abrir el Pull Request
+
+Se creó un Pull Request en GitHub para proponer la integración de los cambios realizados en la rama `agrega-seccion-metas` hacia la rama principal `master`.
+
+**Configuración del Pull Request:**
+
+- **Rama base:** `master`.
+- **Rama de comparación:** `agrega-seccion-metas`.
+- **Título:** Agrega sección de metas al README.
+- **Descripción:** Se agrega la sección de metas al README utilizando comandos echo.
+
+**Procedimiento :**
+
+1. Se abrió la opción para crear un nuevo Pull Request.
+2. Se seleccionó `master` como rama base y `agrega-seccion-metas` como rama de comparación.
+3. Se escribió el título y la descripción del cambio.
+4. Se seleccionó **Create pull request**.
+5. Se revisó la pestaña **Files changed** para comprobar las modificaciones.
+
+
+
+GitHub creó correctamente el Pull Request número 1. Se comprobó que la rama `agrega-seccion-metas` podía fusionarse con `master` sin conflictos. En **Files changed** se observó que las nuevas líneas del archivo `README.md` aparecían resaltadas en verde.
+
+
+
+![Revisión de los cambios en Files changed](imagenes/26_revision_files_changed.png)
+
+### 7*Fusionar (Merge)
+
+Después de revisar los cambios del Pull Request, se realizó la fusión de la rama `agrega-seccion-metas` con la rama principal `master`.
+
+**Procedimiento :**
+
+1. Se seleccionó **Merge pull request**.
+2. Se revisó el mensaje de confirmación.
+3. Se seleccionó **Confirm merge**.
+
+
+
+GitHub confirmó que el Pull Request número 1 fue fusionado y cerrado correctamente. El commit de la sección Metas quedó integrado en la rama `master`.
+
+
+
+![Pull Request fusionado correctamente](imagenes/27_merge_pull_request.png)
+
+### 8* Actualizar la copia local
+
+Después de fusionar el Pull Request en GitHub, se actualizó el repositorio local para incorporar los cambios de la rama principal. También se eliminó la rama local que ya había sido fusionada.
+
+
+```bash
+git switch master
+git pull
+git log --oneline
+git branch -d agrega-seccion-metas
+```
+
+- `git switch master`: cambia a la rama principal.
+- `git pull`: descarga e integra los cambios del repositorio remoto.
+- `git log --oneline`: muestra el historial resumido de commits.
+- `git branch -d agrega-seccion-metas`: elimina la rama local que ya fue fusionada.
+
+
+
+La rama `master` se actualizó mediante un avance rápido (*Fast-forward*) y recibió el commit de la sección Metas. Después, se comprobó el historial y se eliminó correctamente la rama local `agrega-seccion-metas`.
+
+
+
+![Actualización del repositorio local](imagenes/28_actualizacion_repositorio_local.png)
+
+### 9* deshacer errores
+
+En este paso se practicaron dos formas de deshacer cambios: descartar una modificación que todavía no tiene commit y revertir un commit que ya se guardó en el historial.
+
+#### Opción A. Descartar un cambio sin commit
+
+Se agregó intencionalmente el texto `TEXTO EQUIVOCADO` al archivo `pendientes.md` para comprobar cómo descartar una modificación antes de crear un commit.
+
+
+
+```bash
+echo "TEXTO EQUIVOCADO" >> pendientes.md
+git status
+git restore pendientes.md
+git status
+```
+
+
+
+- `echo`: agrega el texto indicado al archivo.
+- `git status`: muestra los cambios pendientes.
+- `git restore pendientes.md`: descarta las modificaciones no confirmadas del archivo y recupera la versión registrada en el último commit.
+
+
+
+Después de ejecutar `git restore pendientes.md`, el texto agregado para la prueba dejó de aparecer en el archivo. Se comprobó que el contenido original de `pendientes.md` se conservó.
+
+
+![Cambio de prueba sin commit](imagenes/29_cambio_sin_commit.png)
+
+![Descartar el cambio con git restore](imagenes/30_descartar_cambio_git_restore.png)
+
+#### Opción B. Revertir un commit ya realizado
+
+Se agregó nuevamente el texto `TEXTO EQUIVOCADO` al archivo `pendientes.md`. Esta vez, los cambios se agregaron al área de preparación y se guardaron mediante un commit para practicar cómo revertir una modificación que ya forma parte del historial.
+
+
+```bash
+echo "TEXTO EQUIVOCADO" >> pendientes.md
+git add .
+git commit -m "Agrega texto por error"
+git log --oneline
+git revert HEAD
+```
+
+
+
+- `echo`: agrega el texto indicado al archivo.
+- `git add .`: agrega los cambios al área de preparación.
+- `git commit -m`: guarda los cambios en el historial con el mensaje indicado.
+- `git log --oneline`: muestra el historial de commits de forma resumida.
+- `git revert HEAD`: crea un nuevo commit que revierte los cambios del último commit, conservando el historial.
+
+
+Se creó el commit `a6d02bc` con el mensaje `Agrega texto por error`. Posteriormente, se ejecutó `git revert HEAD`, que generó un nuevo commit para revertir los cambios del commit anterior. El historial conservó tanto el commit original como el commit de reversión.
+
+Durante esta operación fue necesario recuperar las imágenes de evidencia y la documentación que habían quedado afectadas por los cambios incluidos en el commit de prueba. Los archivos se recuperaron desde el historial de Git.
+
+
+
+```bash
+git log --oneline
+cat pendientes.md
+```
+
+
+
+Se comprobó que `pendientes.md` conserva su contenido original y que ya no aparece el texto `TEXTO EQUIVOCADO`. El historial muestra el commit original y el nuevo commit que revierte sus cambios.
+
+
+
+![Commit con texto equivocado](imagenes/31_commit_texto_error.png)
+
+![Comprobación de la reversión](imagenes/32_comprobacion_revert.png)
+
+
+
+
+
+# https://github.com/entropy404Git/practica-git
+
+---
+
